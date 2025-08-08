@@ -1,0 +1,67 @@
+<div class="job-list">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Loading jobs...</span>
+  </div>
+
+  <div *ngIf="!loading && jobs.length === 0" class="empty-state">
+    <h3>No jobs found</h3>
+    <p>There are no jobs available at the moment.</p>
+  </div>
+
+  <div *ngIf="!loading && jobs.length > 0" class="jobs-grid">
+    <div *ngFor="let job of jobs" class="job-card">
+      <div class="job-header">
+        <h3 class="job-title">{{ job.title }}</h3>
+        <span 
+          class="job-status" 
+          [style.background-color]="getStatusColor(job.status)">
+          {{ getStatusText(job.status) }}
+        </span>
+      </div>
+
+      <div class="job-details">
+        <p class="job-description">{{ job.description }}</p>
+        
+        <div class="job-meta">
+          <div class="meta-item">
+            <strong>Location:</strong> {{ job.location }}
+          </div>
+          <div class="meta-item">
+            <strong>Category:</strong> {{ job.category }}
+          </div>
+          <div class="meta-item">
+            <strong>Amount:</strong> 
+            <span class="amount">${{ job.amount | number:'1.0-0' }}</span>
+          </div>
+          <div class="meta-item" *ngIf="job.deadline">
+            <strong>Deadline:</strong> {{ job.deadline | date:'short' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="job-actions" *ngIf="showAcceptButton || showCompleteButton || showConfirmButton">
+        <button 
+          *ngIf="showAcceptButton && job.status === 'open'"
+          class="btn btn-primary"
+          (click)="onAcceptJob(job)">
+          Accept Job
+        </button>
+
+        <button 
+          *ngIf="showCompleteButton && job.status === 'in_progress'"
+          class="btn btn-success"
+          (click)="onCompleteJob(job)">
+          Mark Completed
+        </button>
+
+        <button 
+          *ngIf="showConfirmButton && job.status === 'pending_confirmation'"
+          class="btn btn-success"
+          (click)="onConfirmJob(job)">
+          Confirm & Pay
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

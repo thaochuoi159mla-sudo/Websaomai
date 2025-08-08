@@ -1,0 +1,183 @@
+<div class="create-job-container">
+  <div class="form-header">
+    <h1>🚀 Tạo công việc mới</h1>
+    <p>Điền thông tin chi tiết để tạo công việc mới</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="job-form">
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <!-- Basic Info -->
+    <div class="form-section">
+      <h2>📋 Thông tin cơ bản</h2>
+      
+      <div class="form-group">
+        <label for="title">Tiêu đề công việc *</label>
+        <input 
+          type="text" 
+          id="title" 
+          [(ngModel)]="job.title" 
+          name="title"
+          placeholder="Ví dụ: Thiết kế logo cho startup công nghệ"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Mô tả chi tiết *</label>
+        <textarea 
+          id="description" 
+          [(ngModel)]="job.description" 
+          name="description"
+          placeholder="Mô tả chi tiết về công việc, yêu cầu và mong đợi..."
+          rows="6"
+          required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Danh mục *</label>
+          <select id="category" [(ngModel)]="job.category" name="category" required>
+            <option value="">Chọn danh mục</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Địa điểm</label>
+          <input 
+            type="text" 
+            id="location" 
+            [(ngModel)]="job.location" 
+            name="location"
+            placeholder="Remote, Hà Nội, TP.HCM...">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="amount">Ngân sách (USD) *</label>
+          <input 
+            type="number" 
+            id="amount" 
+            [(ngModel)]="job.amount" 
+            name="amount"
+            placeholder="500"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">Deadline *</label>
+          <input 
+            type="date" 
+            id="deadline" 
+            [(ngModel)]="job.deadline" 
+            name="deadline"
+            required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="form-section">
+      <h2>🖼️ Hình ảnh công việc</h2>
+      
+      <div class="form-group">
+        <label for="images">Tải lên hình ảnh minh họa</label>
+        <div class="image-upload-container">
+          <input 
+            type="file" 
+            id="images" 
+            (change)="onImageSelect($event)"
+            accept="image/*"
+            multiple
+            style="display: none;"
+            #fileInput>
+          
+          <div class="upload-area" (click)="fileInput.click()" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+            <div class="upload-content">
+              <span class="upload-icon">📷</span>
+              <p>Kéo thả hình ảnh vào đây hoặc click để chọn</p>
+              <small>Hỗ trợ: JPG, PNG, GIF (tối đa 5MB mỗi file)</small>
+            </div>
+          </div>
+
+          <!-- Preview Images -->
+          <div class="image-preview-container" *ngIf="selectedImages.length > 0">
+            <h4>Hình ảnh đã chọn:</h4>
+            <div class="image-preview-grid">
+              <div *ngFor="let image of selectedImages; let i = index" class="image-preview-item">
+                <img [src]="image.url" [alt]="image.file.name">
+                <div class="image-info">
+                  <span class="image-name">{{ image.file.name }}</span>
+                  <span class="image-size">{{ formatFileSize(image.file.size) }}</span>
+                </div>
+                <button type="button" (click)="removeImage(i)" class="btn-remove-image" title="Xóa hình ảnh">
+                  ❌
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requirements -->
+    <div class="form-section">
+      <h2>📝 Yêu cầu công việc</h2>
+      
+      <div class="add-item-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newRequirement" 
+          name="newRequirement"
+          placeholder="Nhập một yêu cầu..."
+          (keyup.enter)="addRequirement()">
+        <button type="button" (click)="addRequirement()" class="btn-add">Thêm</button>
+      </div>
+
+      <div class="items-list" *ngIf="job.requirements.length > 0">
+        <div *ngFor="let req of job.requirements; let i = index" class="item-tag">
+          {{ req }}
+          <button type="button" (click)="removeRequirement(i)" class="btn-remove">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="form-section">
+      <h2>🛠️ Kỹ năng cần thiết</h2>
+      
+      <div class="add-item-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newSkill" 
+          name="newSkill"
+          placeholder="Nhập kỹ năng..."
+          (keyup.enter)="addSkill()">
+        <button type="button" (click)="addSkill()" class="btn-add">Thêm</button>
+      </div>
+
+      <div class="items-list" *ngIf="job.skills_required.length > 0">
+        <div *ngFor="let skill of job.skills_required; let i = index" class="item-tag skill-tag">
+          {{ skill }}
+          <button type="button" (click)="removeSkill(i)" class="btn-remove">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button type="button" (click)="goBack()" class="btn-secondary">
+        ← Hủy bỏ
+      </button>
+      <button type="submit" [disabled]="loading" class="btn-primary">
+        <span *ngIf="loading">Đang tạo...</span>
+        <span *ngIf="!loading">🚀 Tạo công việc</span>
+      </button>
+    </div>
+  </form>
+</div>

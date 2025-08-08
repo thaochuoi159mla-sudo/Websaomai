@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Market - Đăng nhập</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 396px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #dddfe2;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: #f5f6f7;
+            color: #1c1e21;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: #1877f2;
+            color: white;
+        }
+
+        .toggle-btn:hover:not(.active) {
+            background: #e4e6ea;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 20px;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #8a8d91;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #1877f2;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-login:hover {
+            background: #166fe5;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .forgot-password a {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #dadde1;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 20px;
+            color: #8a8d91;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dadde1;
+            border-radius: 6px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1c1e21;
+        }
+
+        .btn-google:hover {
+            background: #f5f6f7;
+        }
+
+        .google-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .demo-section {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f5f6f7;
+            border-radius: 6px;
+        }
+
+        .demo-section h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1c1e21;
+        }
+
+        .demo-section p {
+            margin: 0 0 12px 0;
+            font-size: 12px;
+            color: #8a8d91;
+        }
+
+        .demo-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .demo-btn {
+            padding: 8px 12px;
+            border: 1px solid #dadde1;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .demo-btn:hover {
+            background: #f5f6f7;
+        }
+
+        .demo-info strong {
+            display: block;
+            font-size: 12px;
+            color: #1c1e21;
+        }
+
+        .demo-info small {
+            display: block;
+            font-size: 11px;
+            color: #8a8d91;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <!-- Mode Toggle Buttons -->
+        <div class="mode-toggle">
+            <button type="button" class="toggle-btn active" onclick="showLogin()">
+                Đăng Nhập
+            </button>
+            <button type="button" class="toggle-btn" onclick="showRegister()">
+                Đăng Ký
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="login-form">
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder="Email address or phone number">
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="Password">
+            </div>
+
+            <button type="submit" class="btn-login">
+                Log in
+            </button>
+
+            <div class="forgot-password">
+                <a href="#">Forgotten password?</a>
+            </div>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <!-- Google Login Button -->
+            <button type="button" class="btn-google">
+                <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="google-icon">
+                Continue with Google
+            </button>
+
+            <!-- Demo Accounts Section -->
+            <div class="demo-section">
+                <h3>Demo Accounts</h3>
+                <p>Use these accounts for testing:</p>
+                
+                <div class="demo-options">
+                    <button type="button" class="demo-btn" onclick="useUserDemo()">
+                        <div class="demo-info">
+                            <strong>👤 User Demo</strong>
+                            <small>Regular user account</small>
+                        </div>
+                    </button>
+                    
+                    <button type="button" class="demo-btn" onclick="useAdminDemo()">
+                        <div class="demo-info">
+                            <strong>👑 Admin Demo</strong>
+                            <small>Administrator account</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Form (Hidden initially) -->
+        <div id="registerForm" class="login-form" style="display: none;">
+            <div class="form-group">
+                <input type="tel" class="form-control" placeholder="📱 Số điện thoại *">
+            </div>
+
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder="📧 Email (tùy chọn)">
+            </div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="👤 Họ và tên *">
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="🔒 Mật khẩu *">
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="🔒 Xác nhận mật khẩu *">
+            </div>
+
+            <button type="submit" class="btn-login" style="background: #42b883;">
+                ✨ Đăng ký tài khoản
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('registerForm').style.display = 'none';
+            
+            const buttons = document.querySelectorAll('.toggle-btn');
+            buttons[0].classList.add('active');
+            buttons[1].classList.remove('active');
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'flex';
+            
+            const buttons = document.querySelectorAll('.toggle-btn');
+            buttons[0].classList.remove('active');
+            buttons[1].classList.add('active');
+        }
+
+        function useUserDemo() {
+            document.querySelector('input[type="email"]').value = 'complete123@example.com';
+            document.querySelector('input[type="password"]').value = 'password123';
+        }
+
+        function useAdminDemo() {
+            document.querySelector('input[type="email"]').value = 'admin@jobmarket.com';
+            document.querySelector('input[type="password"]').value = 'admin123';
+        }
+    </script>
+</body>
+</html>

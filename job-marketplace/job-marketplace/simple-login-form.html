@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            width: 100%;
+            max-width: 396px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 20px;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #8a8d91;
+            font-size: 17px;
+        }
+
+        .login-btn {
+            background: #1877f2;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px;
+            margin: 6px 0 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            background: #166fe5;
+        }
+
+        .login-btn:disabled {
+            background: #e4e6ea;
+            color: #bcc0c4;
+            cursor: not-allowed;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .status.error {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            color: #c62828;
+        }
+
+        .status.success {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .demo-section {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f7f8fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .demo-section h4 {
+            margin: 0 0 12px 0;
+            color: #1c1e21;
+            font-size: 16px;
+        }
+
+        .demo-btn {
+            background: #1877f2;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px 16px;
+            margin: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .demo-btn:hover {
+            background: #166fe5;
+        }
+
+        .demo-btn.admin {
+            background: #fd7e14;
+        }
+
+        .demo-btn.admin:hover {
+            background: #e8681c;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <form id="loginForm">
+            
+            <!-- Email/Phone Input -->
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    id="phone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="Email address or phone number"
+                    required>
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group">
+                <input 
+                    type="password" 
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Password"
+                    required>
+            </div>
+
+            <!-- Status Message -->
+            <div id="status" style="display: none;"></div>
+
+            <!-- Log in Button -->
+            <button type="submit" class="login-btn">
+                Log in
+            </button>
+
+            <!-- Forgotten Password Link -->
+            <div class="forgot-password">
+                <a href="#" onclick="alert('Forgotten password feature will be implemented later.'); return false;">
+                    Forgotten password?
+                </a>
+            </div>
+
+        </form>
+
+        <!-- Demo Section -->
+        <div class="demo-section">
+            <h4>🎯 Demo Accounts</h4>
+            <button type="button" class="demo-btn" onclick="fillDemo('test@example.com', 'testpassword')">
+                📱 User Demo
+            </button>
+            <button type="button" class="demo-btn admin" onclick="fillDemo('admin@jobmarket.com', 'password123')">
+                👨‍💼 Admin Demo
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function fillDemo(email, password) {
+            document.getElementById('phone').value = email;
+            document.getElementById('password').value = password;
+            showStatus('Demo credentials filled. Click "Log in" to continue.', 'success');
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            
+            if (!phone.trim() || !password.trim()) {
+                showStatus('Please enter both email/phone and password', 'error');
+                return;
+            }
+
+            showStatus('🔄 Logging in...', 'success');
+            
+            try {
+                // Use email directly if contains @, otherwise use demo email
+                const email = phone.includes('@') ? phone : 'test@example.com';
+                
+                const response = await fetch('http://localhost:9090/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus('✅ Login successful! Welcome to Job Marketplace!', 'success');
+                    console.log('Login successful:', data);
+                    
+                    setTimeout(() => {
+                        alert('Login successful! You would now be redirected to the dashboard.');
+                    }, 1500);
+                } else {
+                    showStatus(`❌ Login failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Connection error: ${error.message}`, 'error');
+                console.error('Login error:', error);
+            }
+        });
+
+        // Test connection on page load
+        async function testConnection() {
+            try {
+                const response = await fetch('http://localhost:9090/ping');
+                const data = await response.json();
+                console.log('✅ Backend connection successful:', data.message);
+            } catch (error) {
+                showStatus('⚠️ Backend server not running. Start the backend first.', 'error');
+            }
+        }
+
+        testConnection();
+    </script>
+</body>
+</html>

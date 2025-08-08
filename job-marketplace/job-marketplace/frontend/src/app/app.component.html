@@ -1,0 +1,30 @@
+<nav class="navbar" *ngIf="currentUser">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a routerLink="/dashboard">🏢 Job Marketplace</a>
+    </div>
+    
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">📊 Dashboard</a>
+      <a routerLink="/create-job" routerLinkActive="active">➕ Tạo Job</a>
+      
+      <!-- Admin Menu -->
+      <div class="dropdown" *ngIf="isAdmin">
+        <button class="dropdown-btn admin-btn">⚡ Admin ▼</button>
+        <div class="dropdown-content">
+          <a routerLink="/admin">📈 Thống Kê</a>
+          <a routerLink="/admin" (click)="setAdminTab('users')">👥 Quản Lý User</a>
+          <a routerLink="/admin" (click)="setAdminTab('jobs')">💼 Quản Lý Job</a>
+          <a routerLink="/admin/create-job">➕ Tạo Job Admin</a>
+        </div>
+      </div>
+      
+      <div class="user-menu">
+        <span class="user-name">👋 {{ currentUser.full_name }}</span>
+        <button (click)="logout()" class="logout-btn">🚪 Đăng Xuất</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

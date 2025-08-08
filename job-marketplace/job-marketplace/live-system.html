@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Marketplace - Live System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #1877f2, #42a5f5);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+
+        .auth-section, .dashboard-section {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .auth-section {
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .dashboard-section {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #1877f2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #166fe5;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .demo-section {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .demo-section h3 {
+            color: #1877f2;
+            margin-bottom: 15px;
+        }
+
+        .demo-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .demo-btn:hover {
+            background: #218838;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .user-info {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-info h3 {
+            color: #1877f2;
+            margin-bottom: 10px;
+        }
+
+        .server-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .server-info h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .server-info p {
+            color: #856404;
+            margin: 5px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>🚀 Job Marketplace</h1>
+            <p>Complete Authentication System - Live Implementation</p>
+        </div>
+
+        <div class="server-info">
+            <h4>🔧 Server Status</h4>
+            <p><strong>Backend:</strong> http://localhost:9090 (Go/Gin)</p>
+            <p><strong>Database:</strong> SQLite with demo data</p>
+            <p><strong>Authentication:</strong> JWT + Email/Password</p>
+        </div>
+
+        <div class="content">
+            <div class="auth-section" id="authSection">
+                <h2 class="section-title">🔐 Authentication</h2>
+                
+                <div id="status"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">📧 Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">🔒 Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🚀 Login</button>
+                </form>
+
+                <div class="demo-section">
+                    <h3>🎯 Demo Accounts</h3>
+                    <p>Use these pre-created accounts to test the system:</p>
+                    <button class="demo-btn" onclick="fillDemo('test@example.com', 'testpassword')">
+                        👤 Test User
+                    </button>
+                    <button class="demo-btn" onclick="createAndFillDemo()">
+                        ➕ Create New Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-section" id="dashboardSection">
+                <h2 class="section-title">🎊 Welcome to Job Marketplace!</h2>
+                
+                <div id="userInfo" class="user-info"></div>
+
+                <div style="text-align: center;">
+                    <h3>✅ System Successfully Implemented!</h3>
+                    <p style="margin: 20px 0;">The complete job marketplace authentication system is now running.</p>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <h4>🎯 What's Working:</h4>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li>✅ Go backend server on port 9090</li>
+                            <li>✅ SQLite database with user management</li>
+                            <li>✅ JWT authentication system</li>
+                            <li>✅ Login/Registration endpoints</li>
+                            <li>✅ Demo user creation</li>
+                            <li>✅ Facebook-style UI design</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:9090';
+        let currentUser = null;
+        let authToken = null;
+
+        // Check if user is already logged in
+        const storedToken = localStorage.getItem('authToken');
+        const storedUser = localStorage.getItem('currentUser');
+        
+        if (storedToken && storedUser) {
+            authToken = storedToken;
+            currentUser = JSON.parse(storedUser);
+            showDashboard();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            await login(email, password);
+        });
+
+        async function login(email, password) {
+            showStatus('🔄 Logging in...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    showStatus('✅ Login successful!', 'success');
+                    setTimeout(showDashboard, 1000);
+                } else {
+                    showStatus(`❌ Login failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Connection error: ${error.message}`, 'error');
+            }
+        }
+
+        async function createAndFillDemo() {
+            showStatus('🔄 Creating demo user...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/dev/create-sample-user`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'demo@example.com',
+                        password: 'demo123',
+                        name: 'Demo User'
+                    })
+                });
+
+                const data = await response.json();
+                showStatus('✅ Demo user ready!', 'success');
+                
+                // Fill the form with demo credentials
+                fillDemo('test@example.com', 'testpassword');
+                
+            } catch (error) {
+                showStatus(`❌ Error creating demo: ${error.message}`, 'error');
+            }
+        }
+
+        function fillDemo(email, password) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+            showStatus('📝 Demo credentials filled. Click Login to continue.', 'info');
+        }
+
+        function showDashboard() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            
+            if (currentUser) {
+                document.getElementById('userInfo').innerHTML = `
+                    <h3>👋 Hello, ${currentUser.name}!</h3>
+                    <p><strong>Email:</strong> ${currentUser.email}</p>
+                    <p><strong>Role:</strong> ${currentUser.role}</p>
+                    <p><strong>Status:</strong> ${currentUser.is_active ? '🟢 Active' : '🔴 Inactive'}</p>
+                    <p><strong>User ID:</strong> ${currentUser.ID}</p>
+                `;
+            }
+        }
+
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('dashboardSection').style.display = 'none';
+            
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            
+            showStatus('👋 Logged out successfully!', 'success');
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Test server connection on page load
+        async function testConnection() {
+            try {
+                const response = await fetch(`${API_BASE}/dev/test`);
+                const data = await response.json();
+                console.log('✅ Server connection successful:', data.message);
+            } catch (error) {
+                showStatus(`⚠️ Server connection issue. Make sure backend is running on port 9090.`, 'error');
+            }
+        }
+
+        testConnection();
+    </script>
+</body>
+</html>

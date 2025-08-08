@@ -1,0 +1,63 @@
+<div class="login-container">
+  <div class="login-card">
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      
+      <!-- Email/Phone Input -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          id="phone"
+          name="phone"
+          class="form-control"
+          placeholder="Email address or phone number"
+          [(ngModel)]="loginData.phone"
+          required>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <input 
+          type="password" 
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Password"
+          [(ngModel)]="loginData.password"
+          required>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="error-message">
+        {{ error }}
+      </div>
+
+      <!-- Log in Button -->
+      <button 
+        type="submit" 
+        class="login-btn"
+        [disabled]="loading">
+        <span *ngIf="loading">Logging in...</span>
+        <span *ngIf="!loading">Log in</span>
+      </button>
+
+      <!-- Forgotten Password Link -->
+      <div class="forgot-password">
+        <a href="#" (click)="onForgotPassword($event)">
+          Forgotten password?
+        </a>
+      </div>
+
+    </form>
+
+    <!-- Demo Buttons for Testing -->
+    <div class="demo-section">
+      <h4>🎯 Demo Accounts</h4>
+      <button type="button" class="demo-btn" (click)="fillDemoCredentials()">
+        📱 User Demo
+      </button>
+      <button type="button" class="demo-btn admin-btn" (click)="fillAdminCredentials()">
+        👨‍💼 Admin Demo
+      </button>
+    </div>
+  </div>
+</div>

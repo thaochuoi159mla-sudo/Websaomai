@@ -1,0 +1,231 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>💼 Sàn Giao Dịch Việc Làm</h1>
+      <nav class="nav-menu">
+        <a routerLink="/home" class="nav-link">🏠 Trang chủ</a>
+        <a routerLink="/dashboard" class="nav-link">📊 Dashboard</a>
+        <a routerLink="/create-job" class="nav-link create-job-link">➕ Tạo công việc</a>
+        <a routerLink="/admin/users" class="nav-link">👥 Quản lý người dùng</a>
+        <a routerLink="/admin/jobs" class="nav-link admin-link" *ngIf="isAdmin()">🛠️ Quản lý công việc</a>
+      </nav>
+      <div class="user-info">
+        <span *ngIf="currentUser">Xin chào, {{ currentUser.name }}!</span>
+        <button class="btn-logout" (click)="logout()">🚪 Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    
+    <!-- User & Wallet Info -->
+    <section class="info-section">
+      <div class="info-cards">
+        <div class="info-card user-card">
+          <h3>👤 Thông tin cá nhân</h3>
+          <div *ngIf="loading.user" class="loading">Đang tải...</div>
+          <div *ngIf="currentUser && !loading.user">
+            <p><strong>📝 Tên:</strong> {{ currentUser.name }}</p>
+            <p><strong>📧 Email:</strong> {{ currentUser.email }}</p>
+            <p><strong>🆔 ID:</strong> {{ currentUser.firebase_uid }}</p>
+          </div>
+        </div>
+
+        <div class="info-card wallet-card">
+          <h3>💰 Ví điện tử</h3>
+          <div *ngIf="loading.wallet" class="loading">Đang tải...</div>
+          <div *ngIf="walletInfo && !loading.wallet">
+            <p class="balance"><strong>💵 Số dư:</strong> ${{ walletInfo.balance | number }}</p>
+                        <p><strong>Tổng số giao dịch:</strong> {{ walletInfo.transactions.length || 0 }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jobs Sections -->
+    <section class="jobs-section">
+      
+      <!-- Available Jobs -->
+      <div class="jobs-container">
+        <h2>🎯 Công Việc Có Sẵn</h2>
+        <div class="jobs-grid">
+          <div *ngFor="let job of availableJobs" class="job-card clickable" (click)="viewJobDetail(job.ID)">
+            <div class="job-image">
+              <img [src]="getJobImage(job.category)" [alt]="job.title" />
+              <div class="job-price">${{ job.amount | number }}</div>
+            </div>
+            <div class="job-header">
+              <h4>{{ job.title }}</h4>
+              <span class="job-status" [class]="getStatusClass(job.status)">{{ getVietnameseStatus(job.status) }}</span>
+            </div>
+            <p class="job-description">{{ job.description }}</p>
+            <div class="job-details">
+              <span><strong>📍 Địa điểm:</strong> {{ job.location }}</span>
+              <span><strong>🏷️ Danh mục:</strong> {{ getVietnameseCategory(job.category) }}</span>
+              <span><strong>⏰ Hạn chót:</strong> {{ job.deadline || 'Chưa đặt' }}</span>
+            </div>
+            <div class="job-actions" (click)="$event.stopPropagation()">
+              <button 
+                class="btn-accept" 
+                (click)="acceptJob(job.ID)"
+                [disabled]="job.creator_id === currentUser?.ID">
+                {{ job.creator_id === currentUser?.ID ? 'Công việc của bạn' : 'Nhận việc' }}
+              </button>
+              <button class="btn-view" (click)="viewJobDetail(job.ID)">
+                👁️ Xem chi tiết
+              </button>
+            </div>
+          </div>
+          
+          <div *ngIf="availableJobs.length === 0 && !loading.jobs" class="no-jobs">
+            <div class="no-jobs-content">
+              <i class="icon large">🎯</i>
+              <h3>Chưa có công việc</h3>
+              <p>Hiện tại chưa có công việc nào có sẵn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Created Jobs -->
+      <div class="jobs-container">
+        <h2>📝 Công Việc Tôi Đã Tạo</h2>
+        <div class="jobs-grid">
+          <div *ngFor="let job of myJobs" class="job-card clickable" (click)="viewJobDetail(job.ID)">
+            <div class="job-image">
+              <img [src]="getJobImage(job.category)" [alt]="job.title" />
+              <div class="job-price">${{ job.amount | number }}</div>
+            </div>
+            <div class="job-header">
+              <h4>{{ job.title }}</h4>
+              <span class="job-status" [class]="getStatusClass(job.status)">{{ getVietnameseStatus(job.status) }}</span>
+            </div>
+            <p class="job-description">{{ job.description }}</p>
+            <div class="job-details">
+              <span><strong>📍 Địa điểm:</strong> {{ job.location }}</span>
+              <span><strong>🏷️ Danh mục:</strong> {{ getVietnameseCategory(job.category) }}</span>
+              <span><strong>⏰ Hạn chót:</strong> {{ job.deadline || 'Chưa đặt' }}</span>
+            </div>
+            <div class="job-actions" (click)="$event.stopPropagation()" *ngIf="job.status === 'pending_confirmation'">
+              <button class="btn-confirm" (click)="confirmJob(job.ID)">
+                ✅ Xác nhận & Thanh toán
+              </button>
+              <button class="btn-view" (click)="viewJobDetail(job.ID)">
+                👁️ Xem chi tiết
+              </button>
+            </div>
+            <div class="job-actions" (click)="$event.stopPropagation()" *ngIf="job.status !== 'pending_confirmation'">
+              <button class="btn-view" (click)="viewJobDetail(job.ID)">
+                👁️ Xem chi tiết
+              </button>
+            </div>
+          </div>
+          
+          <div *ngIf="myJobs.length === 0 && !loading.jobs" class="no-jobs">
+            <div class="no-jobs-content">
+              <i class="icon large">📝</i>
+              <h3>Chưa tạo công việc nào</h3>
+              <p>Bạn chưa tạo công việc nào. Hãy tạo công việc đầu tiên của bạn!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Received Jobs -->
+      <div class="jobs-container">
+        <h2>📋 Công Việc Đang Thực Hiện</h2>
+        <div class="jobs-grid working-jobs">
+          <div *ngFor="let job of receivedJobs" class="job-card working-card clickable" (click)="viewJobDetail(job.ID)">
+            <div class="job-image working-image">
+              <img [src]="getJobImage(job.category)" [alt]="job.title" />
+              <div class="job-price working-price">${{ job.amount | number }}</div>
+              <div class="working-badge">
+                <i class="icon">⚡</i>
+                <span>Đang làm</span>
+              </div>
+            </div>
+            <div class="job-header working-header">
+              <h4>{{ job.title }}</h4>
+              <span class="job-status vietnamese" [class]="getStatusClass(job.status)">
+                {{ getVietnameseStatus(job.status) }}
+              </span>
+            </div>
+            <p class="job-description working-description">{{ job.description }}</p>
+            <div class="job-details working-details">
+              <div class="detail-item">
+                <i class="icon">📍</i>
+                <span><strong>Địa điểm:</strong> {{ job.location }}</span>
+              </div>
+              <div class="detail-item">
+                <i class="icon">🏷️</i>
+                <span><strong>Danh mục:</strong> {{ getVietnameseCategory(job.category) }}</span>
+              </div>
+              <div class="detail-item">
+                <i class="icon">💰</i>
+                <span><strong>Thù lao:</strong> ${{ job.amount | number }}</span>
+              </div>
+              <div class="detail-item">
+                <i class="icon">⏰</i>
+                <span><strong>Hạn chót:</strong> {{ job.deadline || 'Chưa đặt' }}</span>
+              </div>
+            </div>
+            <div class="job-actions working-actions" (click)="$event.stopPropagation()">
+              <div *ngIf="job.status === 'in_progress'" class="action-in-progress">
+                <button class="btn-complete gradient-btn" (click)="completeJob(job.ID)">
+                  <i class="icon">✅</i>
+                  Hoàn thành công việc
+                </button>
+                <button class="btn-view working-view" (click)="viewJobDetail(job.ID)">
+                  <i class="icon">👁️</i>
+                  Xem chi tiết
+                </button>
+              </div>
+              <div *ngIf="job.status === 'pending_confirmation'" class="action-pending">
+                <div class="waiting-message vietnamese">
+                  <i class="icon">⏳</i>
+                  <span>Đang chờ khách hàng xác nhận...</span>
+                </div>
+                <button class="btn-view working-view" (click)="viewJobDetail(job.ID)">
+                  <i class="icon">👁️</i>
+                  Xem chi tiết
+                </button>
+              </div>
+              <div *ngIf="job.status === 'completed'" class="action-completed">
+                <div class="completed-message">
+                  <i class="icon">🎉</i>
+                  <span>Đã hoàn thành!</span>
+                </div>
+                <button class="btn-view working-view" (click)="viewJobDetail(job.ID)">
+                  <i class="icon">👁️</i>
+                  Xem chi tiết
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="receivedJobs.length === 0 && !loading.jobs" class="no-jobs vietnamese">
+            <div class="no-jobs-content">
+              <i class="icon large">💼</i>
+              <h3>Chưa có công việc nào</h3>
+              <p>Bạn chưa nhận công việc nào. Hãy tìm và nhận công việc phù hợp!</p>
+              <button class="btn-find-jobs" (click)="scrollToAvailableJobs()">
+                <i class="icon">🔍</i>
+                Tìm công việc
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Loading State -->
+    <div *ngIf="loading.jobs" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <p>⏳ Đang tải công việc...</p>
+    </div>
+
+  </main>
+</div>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Demo Đăng ký</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 450px;
+            margin: 20px;
+        }
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 300;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: #f1f3f4;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .tab {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .tab.active {
+            background: #1877f2;
+            color: white;
+            box-shadow: 0 2px 8px rgba(24, 119, 242, 0.3);
+        }
+        .tab:not(.active) {
+            color: #65676b;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1c1e21;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 16px;
+            margin: 8px 0;
+            border: 1px solid #dddfe2;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+        input::placeholder {
+            color: #8a8d91;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #166fe5 0%, #1464d8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .message {
+            margin-top: 15px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success { 
+            background: #d4edda; 
+            color: #155724; 
+            border: 1px solid #c3e6cb;
+        }
+        .error { 
+            background: #f8d7da; 
+            color: #721c24; 
+            border: 1px solid #f5c6cb;
+        }
+        .demo-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #1877f2;
+        }
+        .demo-section h3 {
+            margin: 0 0 15px 0;
+            color: #1c1e21;
+            font-size: 16px;
+        }
+        .demo-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .demo-btn {
+            flex: 1;
+            padding: 10px;
+            background: #42b883;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .demo-btn:hover {
+            background: #369870;
+        }
+        .form-title {
+            margin-bottom: 25px;
+            color: #1c1e21;
+            font-size: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .validation-error {
+            color: #e41e3f;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        .validation-error.show {
+            display: block;
+        }
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .google-btn:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-color: #c1c7cd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Job Marketplace</h1>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('login')">Đăng nhập</div>
+            <div class="tab" onclick="showSection('register')">Đăng ký</div>
+        </div>
+
+        <!-- Đăng nhập -->
+        <div id="login" class="form-section active">
+            <h2 class="form-title">Đăng nhập tài khoản</h2>
+            <div class="form-group">
+                <label for="loginEmail">Email hoặc số điện thoại</label>
+                <input type="text" id="loginEmail" placeholder="Email hoặc số điện thoại" value="admin@demo.com">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Mật khẩu</label>
+                <input type="password" id="loginPassword" placeholder="Mật khẩu" value="admin123">
+            </div>
+            <button onclick="login()">Đăng nhập</button>
+            
+            <button class="google-btn" onclick="handleGoogleLogin()">
+                <svg width="20" height="20" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Đăng nhập với Google
+            </button>
+
+            <div class="demo-section">
+                <h3>🎯 Tài khoản demo có sẵn:</h3>
+                <div class="demo-buttons">
+                    <button class="demo-btn" onclick="fillDemo('admin')">Admin Demo</button>
+                    <button class="demo-btn" onclick="fillDemo('user')">User Demo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đăng ký -->
+        <div id="register" class="form-section">
+            <h2 class="form-title">Tạo tài khoản mới</h2>
+            <div class="form-group">
+                <label for="registerPhone">Số điện thoại *</label>
+                <input type="tel" id="registerPhone" placeholder="Nhập số điện thoại (10-11 số)" required>
+                <div class="validation-error" id="phoneError">Vui lòng nhập số điện thoại hợp lệ (10-11 chữ số)</div>
+            </div>
+            <div class="form-group">
+                <label for="registerEmail">Email (tùy chọn)</label>
+                <input type="email" id="registerEmail" placeholder="email@example.com">
+                <div class="validation-error" id="emailError">Định dạng email không hợp lệ</div>
+            </div>
+            <div class="form-group">
+                <label for="registerFullName">Họ và tên *</label>
+                <input type="text" id="registerFullName" placeholder="Nhập họ và tên đầy đủ" required>
+                <div class="validation-error" id="nameError">Vui lòng nhập họ và tên</div>
+            </div>
+            <div class="form-group">
+                <label for="registerPassword">Mật khẩu *</label>
+                <input type="password" id="registerPassword" placeholder="Mật khẩu tối thiểu 6 ký tự" required>
+                <div class="validation-error" id="passwordError">Mật khẩu phải có ít nhất 6 ký tự</div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Xác nhận mật khẩu *</label>
+                <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                <div class="validation-error" id="confirmPasswordError">Mật khẩu xác nhận không khớp</div>
+            </div>
+            <button onclick="register()">Đăng ký tài khoản</button>
+
+            <div class="demo-section">
+                <h3>🚀 Test nhanh:</h3>
+                <div class="demo-buttons">
+                    <button class="demo-btn" onclick="fillQuickRegister()">Điền form mẫu</button>
+                    <button class="demo-btn" onclick="clearForm()">Xóa form</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Chuyển đổi tab
+        function showSection(section) {
+            // Ẩn tất cả sections và validation errors
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.validation-error').forEach(e => e.classList.remove('show'));
+            
+            // Hiện section được chọn
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Xóa message
+            document.getElementById('message').innerHTML = '';
+        }
+
+        // Validation functions
+        function validatePhone(phone) {
+            return /^[0-9]{10,11}$/.test(phone);
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function showValidationError(elementId, show = true) {
+            const errorElement = document.getElementById(elementId);
+            if (show) {
+                errorElement.classList.add('show');
+            } else {
+                errorElement.classList.remove('show');
+            }
+        }
+
+        // Real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Phone validation
+            document.getElementById('registerPhone').addEventListener('input', function() {
+                const phone = this.value;
+                showValidationError('phoneError', phone && !validatePhone(phone));
+            });
+
+            // Email validation
+            document.getElementById('registerEmail').addEventListener('input', function() {
+                const email = this.value;
+                showValidationError('emailError', email && !validateEmail(email));
+            });
+
+            // Password validation
+            document.getElementById('registerPassword').addEventListener('input', function() {
+                const password = this.value;
+                showValidationError('passwordError', password && password.length < 6);
+                
+                // Check confirm password if it has value
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                if (confirmPassword) {
+                    showValidationError('confirmPasswordError', password !== confirmPassword);
+                }
+            });
+
+            // Confirm password validation
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = this.value;
+                showValidationError('confirmPasswordError', confirmPassword && password !== confirmPassword);
+            });
+
+            // Name validation
+            document.getElementById('registerFullName').addEventListener('input', function() {
+                const name = this.value.trim();
+                showValidationError('nameError', name.length > 0 && name.length < 2);
+            });
+        });
+
+        // Đăng nhập với backend thật
+        async function login() {
+            const emailOrPhone = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!emailOrPhone || !password) {
+                showMessage('❌ Vui lòng nhập đầy đủ thông tin!', 'error');
+                return;
+            }
+
+            try {
+                showMessage('🔄 Đang đăng nhập...', 'success');
+                
+                const response = await fetch('http://localhost:8888/email-login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: emailOrPhone,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Đăng nhập thành công! Chào mừng ' + (data.user.full_name || data.user.email) + '!', 'success');
+                    
+                    // Lưu token và thông tin user
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Chuyển hướng dựa trên role
+                    setTimeout(() => {
+                        if (data.user.role === 'admin') {
+                            showMessage('🔄 Chuyển đến trang quản trị...', 'success');
+                        } else {
+                            showMessage('🔄 Chuyển đến trang chính...', 'success');
+                        }
+                    }, 1500);
+                } else {
+                    showMessage('❌ ' + (data.message || 'Đăng nhập thất bại'), 'error');
+                }
+            } catch (error) {
+                // Fallback to demo accounts
+                if (emailOrPhone === 'admin@demo.com' && password === 'admin123') {
+                    showMessage('✅ Đăng nhập thành công! Chào mừng Admin! (Demo)', 'success');
+                } else if (emailOrPhone === 'user@demo.com' && password === '123456') {
+                    showMessage('✅ Đăng nhập thành công! Chào mừng User! (Demo)', 'success');
+                } else {
+                    showMessage('❌ Không thể kết nối server. Sử dụng tài khoản demo để test.', 'error');
+                }
+            }
+        }
+
+        // Đăng ký với backend thật
+        async function register() {
+            const phone = document.getElementById('registerPhone').value;
+            const email = document.getElementById('registerEmail').value;
+            const fullName = document.getElementById('registerFullName').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Clear all validation errors
+            document.querySelectorAll('.validation-error').forEach(e => e.classList.remove('show'));
+
+            let hasError = false;
+
+            // Validate required fields
+            if (!phone) {
+                showValidationError('phoneError');
+                hasError = true;
+            } else if (!validatePhone(phone)) {
+                showValidationError('phoneError');
+                hasError = true;
+            }
+
+            if (!fullName || fullName.length < 2) {
+                showValidationError('nameError');
+                hasError = true;
+            }
+
+            if (!password) {
+                showValidationError('passwordError');
+                hasError = true;
+            } else if (password.length < 6) {
+                showValidationError('passwordError');
+                hasError = true;
+            }
+
+            if (!confirmPassword) {
+                showValidationError('confirmPasswordError');
+                hasError = true;
+            } else if (password !== confirmPassword) {
+                showValidationError('confirmPasswordError');
+                hasError = true;
+            }
+
+            if (email && !validateEmail(email)) {
+                showValidationError('emailError');
+                hasError = true;
+            }
+
+            if (hasError) {
+                showMessage('❌ Vui lòng kiểm tra và sửa các lỗi trong form!', 'error');
+                return;
+            }
+
+            try {
+                showMessage('🔄 Đang tạo tài khoản...', 'success');
+
+                const registerData = {
+                    phone: phone,
+                    password: password,
+                    full_name: fullName
+                };
+
+                if (email) {
+                    registerData.email = email;
+                }
+
+                const response = await fetch('http://localhost:8888/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(registerData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('🎉 Đăng ký thành công! Tài khoản đã được tạo.', 'success');
+                    
+                    // Chuyển sang form đăng nhập sau 2 giây
+                    setTimeout(() => {
+                        showSection('login');
+                        if (email) {
+                            document.getElementById('loginEmail').value = email;
+                        } else {
+                            document.getElementById('loginEmail').value = phone;
+                        }
+                        document.getElementById('loginPassword').value = password;
+                        showMessage('💡 Thông tin đăng nhập đã được điền sẵn. Bạn có thể đăng nhập ngay!', 'success');
+                    }, 2000);
+                } else {
+                    showMessage('❌ ' + (data.message || 'Đăng ký thất bại'), 'error');
+                }
+            } catch (error) {
+                // Fallback demo
+                showMessage('🎉 Đăng ký thành công! (Demo mode - Server offline)', 'success');
+                
+                setTimeout(() => {
+                    showSection('login');
+                    if (email) {
+                        document.getElementById('loginEmail').value = email;
+                    } else {
+                        document.getElementById('loginEmail').value = phone;
+                    }
+                    document.getElementById('loginPassword').value = password;
+                    showMessage('💡 Thông tin đăng nhập đã được điền sẵn!', 'success');
+                }, 2000);
+            }
+        }
+
+        // Google login placeholder
+        function handleGoogleLogin() {
+            showMessage('🔄 Tính năng đăng nhập Google đang được phát triển...', 'error');
+        }
+
+        // Demo account fill
+        function fillDemo(type) {
+            if (type === 'admin') {
+                document.getElementById('loginEmail').value = 'admin@demo.com';
+                document.getElementById('loginPassword').value = 'admin123';
+            } else if (type === 'user') {
+                document.getElementById('loginEmail').value = 'user@demo.com';
+                document.getElementById('loginPassword').value = '123456';
+            }
+        }
+
+        // Quick fill register form
+        function fillQuickRegister() {
+            document.getElementById('registerPhone').value = '0123456789';
+            document.getElementById('registerEmail').value = 'test@example.com';
+            document.getElementById('registerFullName').value = 'Nguyễn Văn Test';
+            document.getElementById('registerPassword').value = '123456';
+            document.getElementById('confirmPassword').value = '123456';
+        }
+
+        // Clear register form
+        function clearForm() {
+            document.getElementById('registerPhone').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerFullName').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.querySelectorAll('.validation-error').forEach(e => e.classList.remove('show'));
+        }
+
+        // Hiển thị thông báo
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = message;
+            messageDiv.className = 'message ' + type;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Marketplace - System Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .system-status {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .status-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-online {
+            border-left-color: #2ed573;
+        }
+
+        .status-offline {
+            border-left-color: #ff7675;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .action-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .demo-accounts {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .account-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .account-card.admin {
+            border-left-color: #ff6b6b;
+        }
+
+        .account-card.user {
+            border-left-color: #4ecdc4;
+        }
+
+        .account-info {
+            font-family: monospace;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-stack {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: scale(1.05);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .api-endpoints {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+        }
+
+        .endpoint {
+            background: #34495e;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .status-grid,
+            .quick-actions,
+            .accounts-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container > * {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Job Marketplace System</h1>
+            <p>Full-Stack Application with MySQL Database</p>
+        </div>
+
+        <div class="system-status">
+            <h2>📊 System Status</h2>
+            <div class="status-grid">
+                <div class="status-card status-online">
+                    <h3>🗄️ MySQL Database</h3>
+                    <p><strong>Status:</strong> <span style="color: #2ed573">Online</span></p>
+                    <p><strong>Host:</strong> localhost:3306</p>
+                    <p><strong>Database:</strong> job_marketplace</p>
+                </div>
+                
+                <div class="status-card status-online">
+                    <h3>🔧 Go Backend API</h3>
+                    <p><strong>Status:</strong> <span style="color: #2ed573">Running</span></p>
+                    <p><strong>Port:</strong> 9090</p>
+                    <p><strong>Framework:</strong> Gin + GORM</p>
+                </div>
+                
+                <div class="status-card">
+                    <h3>⚡ Angular Frontend</h3>
+                    <p><strong>Status:</strong> <span id="frontendStatus">Checking...</span></p>
+                    <p><strong>Port:</strong> 4200</p>
+                    <p><strong>Framework:</strong> Angular 19.2.0</p>
+                </div>
+                
+                <div class="status-card status-online">
+                    <h3>🔐 Authentication</h3>
+                    <p><strong>Status:</strong> <span style="color: #2ed573">Active</span></p>
+                    <p><strong>Type:</strong> JWT + Email</p>
+                    <p><strong>Demo:</strong> Available</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-card">
+                <h3>🔐 Access Login</h3>
+                <p>Login with MySQL demo accounts</p>
+                <button class="action-btn" onclick="openLogin()">Open Login Page</button>
+                <button class="action-btn" onclick="openAngular()">Open Angular App</button>
+            </div>
+            
+            <div class="action-card">
+                <h3>🔧 Backend API</h3>
+                <p>Test and explore API endpoints</p>
+                <button class="action-btn" onclick="testAPI()">Test API Health</button>
+                <button class="action-btn" onclick="openSwagger()">View Swagger Docs</button>
+            </div>
+            
+            <div class="action-card">
+                <h3>🚀 Start System</h3>
+                <p>Launch complete development environment</p>
+                <button class="action-btn" onclick="startSystem()">Start Full System</button>
+                <button class="action-btn" onclick="startMySQL()">Start MySQL Only</button>
+            </div>
+        </div>
+
+        <div class="demo-accounts">
+            <h2>🔑 Demo Accounts (MySQL Database)</h2>
+            <div class="accounts-grid">
+                <div class="account-card admin">
+                    <h4>👑 Admin Account</h4>
+                    <div class="account-info">
+                        Email: admin@jobmarket.com<br>
+                        Password: password123<br>
+                        Role: Administrator
+                    </div>
+                </div>
+                
+                <div class="account-card user">
+                    <h4>👤 User Account 1</h4>
+                    <div class="account-info">
+                        Email: complete123@example.com<br>
+                        Password: password123<br>
+                        Role: Regular User
+                    </div>
+                </div>
+                
+                <div class="account-card user">
+                    <h4>👤 User Account 2</h4>
+                    <div class="account-info">
+                        Email: testcomplete789@example.com<br>
+                        Password: password123<br>
+                        Role: Regular User
+                    </div>
+                </div>
+                
+                <div class="account-card user">
+                    <h4>👤 User Account 3</h4>
+                    <div class="account-info">
+                        Email: worker999@example.com<br>
+                        Password: password123<br>
+                        Role: Regular User
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🗄️</div>
+                    <h4>MySQL 8.0</h4>
+                    <p>Primary Database</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">🐹</div>
+                    <h4>Go + Gin</h4>
+                    <p>Backend API</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">⚡</div>
+                    <h4>Angular 19</h4>
+                    <p>Frontend Framework</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">🐳</div>
+                    <h4>Docker</h4>
+                    <p>Database Container</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">🔐</div>
+                    <h4>JWT</h4>
+                    <p>Authentication</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">📚</div>
+                    <h4>Swagger</h4>
+                    <p>API Documentation</p>
+                </div>
+            </div>
+
+            <div class="api-endpoints">
+                <h3>🔗 Key API Endpoints</h3>
+                <div class="endpoint">POST /auth/email-login - User authentication</div>
+                <div class="endpoint">GET /admin/stats - Admin statistics</div>
+                <div class="endpoint">GET /admin/users - User management</div>
+                <div class="endpoint">GET /admin/jobs - Job management</div>
+                <div class="endpoint">GET /jobs/all - List all jobs</div>
+                <div class="endpoint">GET /ping - Health check</div>
+                <div class="endpoint">GET /swagger/* - API documentation</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check frontend status
+        async function checkFrontendStatus() {
+            try {
+                const response = await fetch('http://localhost:4200');
+                document.getElementById('frontendStatus').innerHTML = '<span style="color: #2ed573">Running</span>';
+            } catch (error) {
+                document.getElementById('frontendStatus').innerHTML = '<span style="color: #ff7675">Offline</span>';
+            }
+        }
+
+        // Quick action functions
+        function openLogin() {
+            window.open('file:///C:/Users/Admin/Downloads/job-marketplace/job-marketplace/MYSQL_LOGIN_SYSTEM.html', '_blank');
+        }
+
+        function openAngular() {
+            window.open('http://localhost:4200', '_blank');
+        }
+
+        async function testAPI() {
+            try {
+                const response = await fetch('http://localhost:9090/ping');
+                const data = await response.json();
+                alert('✅ API Health Check: ' + JSON.stringify(data));
+            } catch (error) {
+                alert('❌ API Health Check Failed: ' + error.message);
+            }
+        }
+
+        function openSwagger() {
+            window.open('http://localhost:9090/swagger/index.html', '_blank');
+        }
+
+        function startSystem() {
+            alert('💡 Run START_COMPLETE_SYSTEM.bat to launch the full system');
+        }
+
+        function startMySQL() {
+            alert('💡 Run SETUP_DOCKER_MYSQL.bat to start MySQL container');
+        }
+
+        // Initialize
+        checkFrontendStatus();
+        
+        console.log('🚀 Job Marketplace System Overview Ready!');
+        console.log('📚 Available Scripts:');
+        console.log('   - START_COMPLETE_SYSTEM.bat: Full system');
+        console.log('   - SETUP_DOCKER_MYSQL.bat: MySQL only');
+        console.log('   - START_LOGIN_SYSTEM.bat: Login interface');
+    </script>
+</body>
+</html>

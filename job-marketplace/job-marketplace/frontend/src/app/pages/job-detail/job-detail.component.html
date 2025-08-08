@@ -1,0 +1,59 @@
+<div class="job-detail-container">
+  <div class="header-section">
+    <button (click)="goBackToHome()" class="btn-back">← Quay lại</button>
+    <h1>Chi tiết công việc</h1>
+  </div>
+  
+  <div *ngIf="job" class="job-content">
+    <div class="job-header">
+      <h2>{{ job.title }}</h2>
+      <div class="job-meta">
+        <span class="amount">${{ job.amount | number }}</span>
+        <span class="category">{{ job.category }}</span>
+        <span class="status" [ngClass]="getStatusClass(job.status)">{{ getVietnameseStatus(job.status) }}</span>
+      </div>
+    </div>
+
+    <!-- Job Images -->
+    <div *ngIf="job.images && job.images.length > 0" class="job-images-section">
+      <h3>🖼️ Hình ảnh minh họa</h3>
+      <div class="images-gallery">
+        <div *ngFor="let image of job.images; let i = index" class="image-item" (click)="openImageModal(i)">
+          <img [src]="image" [alt]="'Image ' + (i + 1) + ' of ' + job.title" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="job-description">
+      <h3>📋 Mô tả công việc</h3>
+      <p>{{ job.description }}</p>
+    </div>
+
+    <div class="job-details">
+      <div class="detail-item">
+        <strong>📍 Địa điểm:</strong> {{ job.location || 'Remote' }}
+      </div>
+      <div class="detail-item">
+        <strong>⏰ Deadline:</strong> {{ job.deadline | date:'dd/MM/yyyy' }}
+      </div>
+      <div class="detail-item">
+        <strong>👤 Người tạo:</strong> {{ job.Creator?.full_name || 'N/A' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div *ngIf="showImageModal" class="image-modal" (click)="closeImageModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="btn-close" (click)="closeImageModal()">✕</button>
+      <div class="modal-image-container">
+        <button class="nav-btn prev" (click)="previousImage()" [disabled]="currentImageIndex === 0">❮</button>
+        <img [src]="job.images![currentImageIndex]" [alt]="'Image ' + (currentImageIndex + 1)">
+        <button class="nav-btn next" (click)="nextImage()" [disabled]="currentImageIndex === job.images!.length - 1">❯</button>
+      </div>
+      <div class="image-counter">
+        {{ currentImageIndex + 1 }} / {{ job.images?.length }}
+      </div>
+    </div>
+  </div>
+</div>

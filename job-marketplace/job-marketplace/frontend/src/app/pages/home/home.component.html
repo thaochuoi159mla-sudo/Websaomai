@@ -1,0 +1,207 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Kết Nối Tài Năng Với Cơ Hội</h1>
+        <p class="hero-subtitle">
+          Nền tảng việc làm freelance hàng đầu Việt Nam. Tìm kiếm dự án phù hợp 
+          hoặc thuê người tài năng cho công việc của bạn.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Dự án</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Freelancers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Hài lòng</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button *ngIf="!currentUser" class="btn-primary" (click)="login()">
+            Bắt đầu ngay
+          </button>
+          <button *ngIf="currentUser" class="btn-primary" (click)="goToDashboard()">
+            Vào Dashboard
+          </button>
+          <button class="btn-secondary" (click)="exploreCategory('all')">
+            Khám phá công việc
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop" 
+             alt="Team collaboration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Header -->
+  <header class="home-header">
+    <nav class="nav-container">
+      <div class="logo">
+        <h2>Job Marketplace</h2>
+      </div>
+      <div class="nav-links">
+        <a href="#categories">Danh mục</a>
+        <a href="#featured">Nổi bật</a>
+        <a href="#how-it-works">Cách hoạt động</a>
+      </div>
+      <div class="auth-buttons">
+        <div *ngIf="currentUser" class="user-menu">
+          <span>Xin chào, {{ currentUser.name }}!</span>
+          <button class="btn-dashboard" (click)="goToDashboard()">Dashboard</button>
+          <button class="btn-logout" (click)="logout()">Đăng xuất</button>
+        </div>
+        <div *ngIf="!currentUser" class="guest-buttons">
+          <button class="btn-login" (click)="login()">Đăng nhập</button>
+          <button class="btn-register" routerLink="/register">Đăng ký</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Categories Section -->
+  <section id="categories" class="categories-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Danh Mục Công Việc</h2>
+        <p>Khám phá các lĩnh vực đa dạng với hàng ngàn cơ hội</p>
+      </div>
+      
+      <div class="categories-grid">
+        <div *ngFor="let category of categories" 
+             class="category-card" 
+             (click)="exploreCategory(category.id)">
+          <div class="category-image">
+            <img [src]="category.image" [alt]="category.name" />
+            <div class="category-overlay">
+              <span class="category-icon">{{ category.icon }}</span>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+            <div class="category-stats">
+              <span class="job-count">{{ category.jobCount }} việc</span>
+              <span class="price-range">{{ category.avgPrice }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Jobs Section -->
+  <section id="featured" class="featured-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Công Việc Nổi Bật</h2>
+        <p>Những dự án hot nhất đang chờ bạn</p>
+      </div>
+      
+      <div class="featured-grid">
+        <div *ngFor="let job of featuredJobs" 
+             class="featured-job" 
+             (click)="viewJob(job.id)">
+          <div class="job-image">
+            <img [src]="job.image" [alt]="job.title" />
+            <div class="job-price">${{ job.amount }}</div>
+          </div>
+          <div class="job-content">
+            <span class="job-category">{{ job.category }}</span>
+            <h4>{{ job.title }}</h4>
+            <div class="job-meta">
+              <span class="client">{{ job.client }}</span>
+              <span class="deadline">{{ job.deadline }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="featured-actions">
+        <button class="btn-view-all" (click)="goToDashboard()">
+          Xem tất cả công việc
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="how-it-works-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Cách Thức Hoạt Động</h2>
+        <p>3 bước đơn giản để bắt đầu</p>
+      </div>
+      
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-icon">
+            <span>1</span>
+          </div>
+          <h3>Đăng ký tài khoản</h3>
+          <p>Tạo profile chuyên nghiệp và bắt đầu hành trình freelance</p>
+        </div>
+        
+        <div class="step-item">
+          <div class="step-icon">
+            <span>2</span>
+          </div>
+          <h3>Tìm kiếm & Ứng tuyển</h3>
+          <p>Duyệt qua hàng ngàn dự án và gửi proposal ấn tượng</p>
+        </div>
+        
+        <div class="step-item">
+          <div class="step-icon">
+            <span>3</span>
+          </div>
+          <h3>Hoàn thành & Nhận tiền</h3>
+          <p>Giao hàng chất lượng và nhận thanh toán an toàn</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Job Marketplace</h3>
+        <p>Nền tảng kết nối tài năng với cơ hội tốt nhất Việt Nam</p>
+      </div>
+      <div class="footer-section">
+        <h4>Dành cho Freelancer</h4>
+        <ul>
+          <li><a href="#">Tìm việc</a></li>
+          <li><a href="#">Hướng dẫn</a></li>
+          <li><a href="#">Tips thành công</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Dành cho Client</h4>
+        <ul>
+          <li><a href="#">Đăng dự án</a></li>
+          <li><a href="#">Tìm freelancer</a></li>
+          <li><a href="#">Báo giá</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#">Liên hệ</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Điều khoản</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Job Marketplace. All rights reserved.</p>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,112 @@
+<div class="admin-jobs-container">
+  <div class="header-section">
+    <div class="header-content">
+      <h1>🛠️ Quản lý công việc</h1>
+      <p>Admin panel để quản lý tất cả công việc trong hệ thống</p>
+    </div>
+    <div class="header-actions">
+      <button (click)="createNewJob()" class="btn-create">
+        ➕ Tạo công việc mới
+      </button>
+      <button (click)="goToDashboard()" class="btn-back">
+        ← Về Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Đang tải danh sách công việc...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-container">
+    <h3>❌ Lỗi</h3>
+    <p>{{ error }}</p>
+    <button (click)="loadAllJobs()" class="btn-retry">🔄 Thử lại</button>
+  </div>
+
+  <!-- Jobs List -->
+  <div *ngIf="!loading && !error" class="jobs-container">
+    <div class="jobs-stats">
+      <div class="stat-card">
+        <h3>{{ getTotalJobsCount() }}</h3>
+        <p>Tổng công việc</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ getOpenJobsCount() }}</h3>
+        <p>Đang mở</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ getInProgressJobsCount() }}</h3>
+        <p>Đang thực hiện</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ getCompletedJobsCount() }}</h3>
+        <p>Hoàn thành</p>
+      </div>
+    </div>
+
+    <div class="jobs-table-container">
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Danh mục</th>
+            <th>Trạng thái</th>
+            <th>Ngân sách</th>
+            <th>Người tạo</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let job of jobs" class="job-row">
+            <td>{{ job.ID }}</td>
+            <td>
+              <div class="job-title">
+                <strong>{{ job.title }}</strong>
+                <small>{{ job.description | slice:0:50 }}...</small>
+              </div>
+            </td>
+            <td>
+              <span class="category-badge">{{ getVietnameseCategory(job.category) }}</span>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(job.status)">
+                {{ getVietnameseStatus(job.status) }}
+              </span>
+            </td>
+            <td class="amount">${{ job.amount | number }}</td>
+            <td>{{ getCreatorName(job) }}</td>
+            <td>{{ getCreatedDate(job) | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <div class="action-buttons">
+                <button (click)="viewJob(job.ID)" class="btn-view" title="Xem chi tiết">
+                  👁️
+                </button>
+                <button (click)="editJob(job.ID)" class="btn-edit" title="Chỉnh sửa">
+                  ✏️
+                </button>
+                <button (click)="deleteJob(job.ID)" class="btn-delete" title="Xóa">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="jobs.length === 0" class="empty-state">
+        <h3>📭 Chưa có công việc nào</h3>
+        <p>Hệ thống chưa có công việc nào được tạo</p>
+        <button (click)="createNewJob()" class="btn-create">
+          ➕ Tạo công việc đầu tiên
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
